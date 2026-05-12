@@ -22,7 +22,7 @@
             <label for="password">Senha</label>
           </FloatLabel>
 
-          <Button label="Entrar" class="w-full" />
+          <Button label="Entrar" class="w-full" @click="handleLogin" />
 
         </div>
 
@@ -47,6 +47,7 @@ import { Card, FloatLabel, InputText, Password, Divider } from 'primevue';
 import Button from 'primevue/button'
 import { useRouter } from 'vue-router';
 import { useToast } from 'primevue/usetoast';
+import AuthService from '../services/auth.service';
 
 
 const router = useRouter();
@@ -62,10 +63,25 @@ const goToRegister = () => {
 onMounted(() => {
   const registered = router.currentRoute.value.query.registered === 'true';
   if (registered) {
-    toast.add({ severity: 'success', summary: 'Sucesso', detail: 'Registro bem-sucedido! Faça login.' });
+    toast.add({ severity: 'success', summary: 'Sucesso', detail: 'Registro bem-sucedido! Faça login.', life: 3000 });
     router.replace({ query: null });
   }
 });
+
+const handleLogin = async () => {
+  try {
+    const response = await AuthService.signIn({ login: email.value, password: password.value });
+    localStorage.setItem('token', response.token);
+    router.push('/receitas');
+  } catch (error) {
+    if(error.status === 400) {
+      toast.add({ severity: 'warn', summary: 'Aviso', detail: 'Email ou senha inválidos. Tente novamente.', life: 3000 });
+      return;
+    }
+
+    toast.add({ severity: 'error', summary: 'Erro', detail: 'Ocorreu um erro ao tentar fazer login. Tente novamente mais tarde.', life: 3000 });
+  }
+}
 
 
 

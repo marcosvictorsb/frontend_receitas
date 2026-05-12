@@ -167,11 +167,11 @@ const handleRegister = async () => {
   } catch (error) {
     if(error.status === 400) {
       const message = error?.message || 'Email já registrado'
-      toast.add({ severity: 'warn', summary: 'Aviso', detail: message })
+      toast.add({ severity: 'warn', summary: 'Aviso', detail: message, life: 3000 });
       return
     }
 
-    toast.add({ severity: 'error', summary: 'Erro', detail: 'Ocorreu um erro ao registrar' })
+    toast.add({ severity: 'error', summary: 'Erro', detail: 'Ocorreu um erro ao registrar', life: 3000 });
   }
 }
 
