@@ -10,7 +10,11 @@ const router = createRouter({
     {
       path: '/cadastro',
       component: () => import('../views/RegisterView.vue'),
-    }
+    },
+    {
+      path: '/receitas',
+      component: () => import('../views/RecipeView.vue'),
+    },
   ],
 })
 
