@@ -163,7 +163,7 @@ const handleRegister = async () => {
     console.log(response);
 
 
-    router.push('/')
+    router.push({ path: '/', query: { registered: 'true' } });
   } catch (error) {
     if(error.status === 400) {
       const message = error?.message || 'Email já registrado'

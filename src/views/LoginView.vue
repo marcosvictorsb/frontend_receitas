@@ -1,4 +1,5 @@
 <template>
+  <Toast />
   <div class="login-page">
     <Card class="login-card">
       <template #content>
@@ -41,11 +42,15 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { Card, FloatLabel, InputText, Password, Divider } from 'primevue';
 import Button from 'primevue/button'
 import { useRouter } from 'vue-router';
+import { useToast } from 'primevue/usetoast';
+
+
 const router = useRouter();
+const toast = useToast();
 
 const email = ref('');
 const password = ref('');
@@ -53,6 +58,14 @@ const password = ref('');
 const goToRegister = () => {
   router.push('/cadastro');
 }
+
+onMounted(() => {
+  const registered = router.currentRoute.value.query.registered === 'true';
+  if (registered) {
+    toast.add({ severity: 'success', summary: 'Sucesso', detail: 'Registro bem-sucedido! Faça login.' });
+    router.replace({ query: null });
+  }
+});
 
 
 
