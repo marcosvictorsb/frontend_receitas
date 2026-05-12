@@ -19,6 +19,12 @@ app.use(PrimeVue, {
         options: {
             darkModeSelector: '.dark',
         }
+    },
+    locale: {
+        weak: 'Fraco',
+        medium: 'Médio',
+        strong: 'Forte',
+        passwordPrompt: 'Digite uma senha',
     }
 });
 

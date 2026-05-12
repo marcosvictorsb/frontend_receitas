@@ -25,10 +25,12 @@
 
         </div>
 
+        <Divider />
+
         <div class="register">
           Não tem uma conta?
 
-          <a href="#">
+          <a href="#" @click.prevent="goToRegister">
             Criar conta
           </a>
         </div>
@@ -40,12 +42,17 @@
 
 <script setup>
 import { ref } from 'vue';
-import { Card, FloatLabel, InputText, Password } from 'primevue';
+import { Card, FloatLabel, InputText, Password, Divider } from 'primevue';
 import Button from 'primevue/button'
+import { useRouter } from 'vue-router';
+const router = useRouter();
 
 const email = ref('');
 const password = ref('');
 
+const goToRegister = () => {
+  router.push('/cadastro');
+}
 
 
 
