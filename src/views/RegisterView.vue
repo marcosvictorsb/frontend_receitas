@@ -1,4 +1,5 @@
 <template>
+  <Toast />
   <div class="register-page">
     <Card class="register-card">
       <template #content>
@@ -81,7 +82,7 @@
             </small>
           </FloatLabel>
 
-          <Button label="Registrar" class="w-full" />
+          <Button label="Registrar" class="w-full" :disabled="!isFormValid"  @click="handleRegister" />
 
           <Divider />
 
@@ -112,6 +113,7 @@
 import { ref, computed } from 'vue'
 
 import { useRouter } from 'vue-router'
+import { useToast } from 'primevue/usetoast'
 
 import Card from 'primevue/card'
 import InputText from 'primevue/inputtext'
@@ -119,8 +121,10 @@ import Password from 'primevue/password'
 import Button from 'primevue/button'
 import Divider from 'primevue/divider'
 import FloatLabel from 'primevue/floatlabel'
+import authService from '@/services/auth.service'
 
 const router = useRouter()
+const toast = useToast()
 
 
 const name = ref('')
@@ -142,6 +146,34 @@ const passwordsMatch = computed(() => {
     password.value === confirmPassword.value
   )
 })
+
+const isFormValid = computed(() => {
+  return hasMinLength.value && hasUpperCase.value && hasLowerCase.value && hasNumber.value && hasSpecialChar.value && passwordsMatch.value
+})
+
+
+const handleRegister = async () => {
+  try {
+    const response = await authService.signUp({
+      name: name.value,
+      login: email.value,
+      password: password.value,
+    })
+
+    console.log(response);
+
+
+    router.push('/')
+  } catch (error) {
+    if(error.status === 400) {
+      const message = error?.message || 'Email já registrado'
+      toast.add({ severity: 'warn', summary: 'Aviso', detail: message })
+      return
+    }
+
+    toast.add({ severity: 'error', summary: 'Erro', detail: 'Ocorreu um erro ao registrar' })
+  }
+}
 
 
 const goToLogin = () => {

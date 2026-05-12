@@ -1,0 +1,35 @@
+import axios from 'axios';
+
+const apiV1 = axios.create({
+  baseURL: 'http://localhost:3000/v1',
+  headers: {
+      'Content-Type': 'application/json',
+  },
+});
+
+
+apiV1.interceptors.response.use(
+  response => response,
+
+  async (error)  => {
+    if (!error.response) {
+      return Promise.reject({
+        status: 500,
+        message: 'Servidor indisponível. Por favor, tente novamente mais tarde.',
+      })
+    }
+
+    const status = error.response.status;
+    const data = error.response.data;
+
+    if(status === 400) {
+      return Promise.reject({
+        status,
+        message: data.message || 'Requisição inválida. Verifique os dados enviados.',
+      });
+    }
+
+  }
+)
+
+export default apiV1;

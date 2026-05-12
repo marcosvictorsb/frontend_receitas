@@ -28,4 +28,10 @@ app.use(PrimeVue, {
     }
 });
 
+import ToastService from 'primevue/toastservice';
+import Toast from 'primevue/toast'
+app.use(ToastService);
+
+app.component('Toast', Toast)
+
 app.mount('#app')
