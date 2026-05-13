@@ -99,7 +99,6 @@
             </div>
           </section>
 
-          <!-- MODO PREPARO -->
           <section class="section">
             <div class="section-header">
               <h2>Modo de preparo</h2>
@@ -136,7 +135,6 @@
             </div>
           </section>
 
-          <!-- ACTIONS -->
           <div class="actions">
             <Button
               label="Cancelar"

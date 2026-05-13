@@ -70,7 +70,7 @@ const filteredRecipes = computed(() => {
     return recipes.value;
   }
   return recipes.value.filter(recipe =>
-    recipe.title.toLowerCase().includes(search.value.toLowerCase())
+    recipe.name.toLowerCase().includes(search.value.toLowerCase())
   );
 });
 
