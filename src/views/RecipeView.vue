@@ -31,9 +31,14 @@
         <p class="add-subtitle">Comece algo delicioso</p>
       </div>
     </div>
-    
-
    </main>
+
+   <RecipeDialog 
+      v-model="dialogVisible" 
+      :mode="dialogMode"
+      :recipe="selectedRecipe"
+   />
+
   </div>
 </template>
 
@@ -46,12 +51,17 @@ import recipeService from '@/services/recipe.service'
 
 import { useToast } from 'primevue/usetoast';
 import { useConfirm } from 'primevue/useconfirm';
+import RecipeDialog from '@/components/RecipeDialog.vue';
 
 const confirm = useConfirm();
 
 const toast = useToast();
 const search = ref('');
 const recipes = ref([]);
+
+const dialogVisible = ref(false);
+const selectedRecipe = ref(null);
+const dialogMode = ref('edit');
 
 
 const filteredRecipes = computed(() => {
@@ -66,7 +76,13 @@ const filteredRecipes = computed(() => {
 
 const handleNewRecipe = () => {};
 const handleLogout = () => {};
-const handleEdit = (recipe) => {};
+
+const handleEdit = (recipe) => {
+  dialogVisible.value = true;
+  dialogMode.value = 'edit';
+  selectedRecipe.value = recipe;
+};
+
 const handleDelete = (idRecipe) => {
   confirm.require({
     message: 'Tem certeza que deseja excluir esta receita?',
@@ -95,6 +111,7 @@ const handleDelete = (idRecipe) => {
     }
   });
 };
+
 const handlePrint = (recipe) => {};
 
 

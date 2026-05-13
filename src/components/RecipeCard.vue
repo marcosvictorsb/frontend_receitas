@@ -24,7 +24,12 @@
         <Divider />
         <div class="card-footer">
           <div class="card-actions-left">
-            <Button icon="pi pi-pencil" severity="secondary" v-tooltip.top="'Editar Receita'" />
+            <Button 
+              icon="pi pi-pencil" 
+              severity="secondary" 
+              v-tooltip.top="'Editar Receita'" 
+              @click="$emit('edit', recipe, $event)" 
+            />
             <Button 
               icon="pi pi-trash" 
               severity="danger" 
