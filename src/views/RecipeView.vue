@@ -1,5 +1,6 @@
 <template>
-  <div class="recipe-view">    
+  <div class="recipe-view">
+    <Toast />    
    <Header />
    <main class="main-content">
     <div class="page-header">
@@ -42,8 +43,9 @@ import RecipeFilters from '@/components/RecipeFilters.vue';
 import { ref, computed } from 'vue';
 import RecipeCard from '../components/RecipeCard.vue';
 import recipeService from '@/services/recipe.service'
+import { useToast } from 'primevue/usetoast';
 
-
+const toast = useToast();
 const search = ref('');
 const recipes = ref([]);
 
@@ -65,9 +67,26 @@ const handleDelete = (recipe) => {};
 const handlePrint = (recipe) => {};
 
 
+const loadRecipes = async () => {
+  try {
+    const data = await recipeService.getRecipes();
+    recipes.value = data;
+  } catch (error) {
+    recipes.value = [];
+    
+    if (error.status === 500) {
+      toast.add({ 
+        severity: 'error', 
+        summary: 'Erro Interno', 
+        detail: 'Ocorreu um erro no servidor. Por favor, tente novamente mais tarde.' 
+      });
+    } 
+  }
+};
+
 const init = async () => {
-  recipes.value = await recipeService.getRecipes()
-  console.log(typeof recipes.value);
+    await loadRecipes();
+  
 }
 
 init();

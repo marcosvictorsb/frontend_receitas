@@ -29,6 +29,18 @@ apiV1.interceptors.response.use(
       });
     }
 
+    if(status >= 500) {
+      return Promise.reject({
+        status,
+        message: 'Erro no servidor. Por favor, tente novamente mais tarde.',
+      });
+    }
+
+    return Promise.reject({
+      status,
+      message: data.message || 'Ocorreu um erro. Por favor, tente novamente.',
+    });
+
   }
 )
 

@@ -13,7 +13,7 @@
         <h3 class="recipe-name">{{ recipe.name }}</h3>
         <div class="tag-list">
           <Tag
-          :value="recipe.category"
+          :value="recipe.category || 'Sem Categoria'"
           severity="info"
           class="category-tag"
           />
