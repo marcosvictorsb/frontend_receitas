@@ -24,7 +24,7 @@
         @print="handlePrint" 
       />
 
-      <div class="add-card">
+      <div class="add-card" v-if="filteredRecipes.length === 0" @click="handleNewRecipe">
         <div class="add-icon"> <i class="pi pi-plus" /> </div>
         <p class="add-title">Nova Receita</p>
         <p class="add-subtitle">Comece algo delicioso</p>
@@ -70,7 +70,7 @@ const handlePrint = (recipe) => {};
 const loadRecipes = async () => {
   try {
     const data = await recipeService.getRecipes();
-    recipes.value = data;
+    recipes.value = data.recipes || [];
   } catch (error) {
     recipes.value = [];
     
@@ -85,8 +85,7 @@ const loadRecipes = async () => {
 };
 
 const init = async () => {
-    await loadRecipes();
-  
+  await loadRecipes();
 }
 
 init();
