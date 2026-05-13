@@ -5,6 +5,10 @@ class RecipeService {
     const response = await apiV1.get('/recipes');
     return response.data;
   }
+
+  async deleteRecipe(id: number) {
+    await apiV1.delete(`/recipes/${id}`);
+  }
 }
 
 export default new RecipeService();

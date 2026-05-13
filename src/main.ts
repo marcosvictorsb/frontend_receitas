@@ -31,10 +31,15 @@ app.use(PrimeVue, {
 import ToastService from 'primevue/toastservice';
 import Tooltip from 'primevue/tooltip';
 import Toast from 'primevue/toast'
+import ConfirmationService from 'primevue/confirmationservice';
+import ConfirmPopup from 'primevue/confirmpopup';
 
 app.use(ToastService);
+app.use(ConfirmationService);
+
 app.directive('tooltip', Tooltip);
 
+app.component('ConfirmPopup', ConfirmPopup);
 app.component('Toast', Toast)
 
 app.mount('#app')

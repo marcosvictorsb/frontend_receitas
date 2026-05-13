@@ -29,6 +29,13 @@ apiV1.interceptors.response.use(
       });
     }
 
+    if(status === 404){
+      return Promise.reject({
+        status,
+        message: 'Recurso não encontrado. Verifique a URL ou o recurso solicitado.',
+      }); 
+    }
+
     if(status >= 500) {
       return Promise.reject({
         status,

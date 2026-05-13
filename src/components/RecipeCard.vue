@@ -25,7 +25,13 @@
         <div class="card-footer">
           <div class="card-actions-left">
             <Button icon="pi pi-pencil" severity="secondary" v-tooltip.top="'Editar Receita'" />
-            <Button icon="pi pi-trash" severity="danger" v-tooltip.top="'Excluir Receita'" />
+            <Button 
+              icon="pi pi-trash" 
+              severity="danger" 
+              v-tooltip.top="'Excluir Receita'" 
+              @click="$emit('delete', recipe.id, $event)"
+            />
+
           </div>
 
           <Button icon="pi pi-print" severity="secondary" v-tooltip.top="'Imprimir Receita'" />

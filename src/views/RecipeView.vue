@@ -1,6 +1,7 @@
 <template>
   <div class="recipe-view">
     <Toast />    
+    <ConfirmPopup />
    <Header />
    <main class="main-content">
     <div class="page-header">
@@ -37,13 +38,16 @@
 </template>
 
 <script setup>
-import { Button, IconField, InputText, InputIcon, Tag, Card, Divider } from 'primevue';
+import { ref, computed } from 'vue';
 import Header from '@/components/Header.vue';
 import RecipeFilters from '@/components/RecipeFilters.vue';
-import { ref, computed } from 'vue';
 import RecipeCard from '../components/RecipeCard.vue';
 import recipeService from '@/services/recipe.service'
+
 import { useToast } from 'primevue/usetoast';
+import { useConfirm } from 'primevue/useconfirm';
+
+const confirm = useConfirm();
 
 const toast = useToast();
 const search = ref('');
@@ -63,7 +67,34 @@ const filteredRecipes = computed(() => {
 const handleNewRecipe = () => {};
 const handleLogout = () => {};
 const handleEdit = (recipe) => {};
-const handleDelete = (recipe) => {};
+const handleDelete = (idRecipe) => {
+  confirm.require({
+    message: 'Tem certeza que deseja excluir esta receita?',
+    header: 'Confirmação de Exclusão',
+    icon: 'pi pi-exclamation-triangle',
+    acceptLabel: 'Sim',
+    rejectLabel: 'Cancelar',
+    rejectProps: {
+      label: 'Cancel',
+      severity: 'secondary',
+      outlined: true
+    },
+    accept: async () => {
+      try {
+        await recipeService.deleteRecipe(Number(idRecipe));
+        toast.add({ severity: 'success', summary: 'Receita Excluída', detail: 'A receita foi excluída com sucesso.' });
+        await loadRecipes();
+      } catch (error) {
+
+        if(error.status === 404) {
+          toast.add({ severity: 'warn', summary: 'Receita Não Encontrada', detail: 'A receita que você tentou excluir não foi encontrada. Ela pode já ter sido excluída.', life: 3000 });
+          return;
+        }
+        toast.add({ severity: 'error', summary: 'Erro ao Excluir', detail: 'Ocorreu um erro ao tentar excluir a receita. Por favor, tente novamente.', life: 3000 });
+      }
+    }
+  });
+};
 const handlePrint = (recipe) => {};
 
 
