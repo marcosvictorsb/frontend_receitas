@@ -155,7 +155,6 @@ const loadCategories = async () => {
   try {
     const data = await categoryService.getCategories();
     categories.value = data.categories || [];
-    console.log('Categorias carregadas:', categories.value);
   } catch (error) {
     categories.value = [];
   }
@@ -164,10 +163,12 @@ const loadCategories = async () => {
 const handleDialogSave = async () => {
   await loadRecipes();
 
+  const isEditMode = dialogMode.value === 'edit';
+
   toast.add({ 
     severity: 'success', 
-    summary: 'Receita Salva', 
-    detail: 'A receita foi salva com sucesso.',
+    summary: isEditMode ? 'Receita Atualizada' : 'Receita Criada', 
+    detail:  isEditMode ? 'A receita foi atualizada com sucesso.' : 'A receita foi criada com sucesso.',
     life: 3000 
   });
 };
