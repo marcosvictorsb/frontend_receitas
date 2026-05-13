@@ -90,6 +90,7 @@ const handleNewRecipe = () => {
 
 const handleLogout = async () => {
   localStorage.removeItem('token'); 
+  localStorage.removeItem('user');
 
   router.push({ path: '/', query: { loggedOut: 'true' } });
 

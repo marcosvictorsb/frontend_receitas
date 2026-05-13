@@ -77,9 +77,17 @@ onMounted(() => {
 
 const handleLogin = async () => {
   try {
-    const response = await AuthService.signIn({ login: email.value, password: password.value });
-    localStorage.setItem('token', response.token);
-    router.push('/receitas');
+    const response = await AuthService.signIn({
+      login: email.value,
+      password: password.value,
+    })
+
+    localStorage.setItem('token', response.token)
+    if (response.user) {
+      localStorage.setItem('user', JSON.stringify(response.user))
+    }
+
+    router.push('/receitas')
   } catch (error) {
     if(error.status === 400) {
       toast.add({ severity: 'warn', summary: 'Aviso', detail: 'Email ou senha inválidos. Tente novamente.', life: 3000 });

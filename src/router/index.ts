@@ -14,8 +14,20 @@ const router = createRouter({
     {
       path: '/receitas',
       component: () => import('../views/RecipeView.vue'),
+      meta: { requiresAuth: true },
     },
   ],
+})
+
+router.beforeEach((to, from, next) => {
+  const requiresAuth = to.matched.some(record => record.meta.requiresAuth)
+  const token = localStorage.getItem('token')
+
+  if (requiresAuth && !token) {
+    next({ path: '/' })
+  } else {
+    next()
+  }
 })
 
 export default router
