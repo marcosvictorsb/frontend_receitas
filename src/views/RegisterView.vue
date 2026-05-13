@@ -154,13 +154,11 @@ const isFormValid = computed(() => {
 
 const handleRegister = async () => {
   try {
-    const response = await authService.signUp({
+    await authService.signUp({
       name: name.value,
       login: email.value,
       password: password.value,
     })
-
-    console.log(response);
 
 
     router.push({ path: '/', query: { registered: 'true' } });
