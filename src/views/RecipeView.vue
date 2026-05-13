@@ -18,7 +18,7 @@
     
     <div class="recipe-grid">
       <RecipeCard 
-        v-for="recipe in filteredRecipes" 
+        v-for="recipe in recipes" 
         :key="recipe.id"
         :recipe="recipe" 
         @edit="handleEdit" 
@@ -26,7 +26,7 @@
         @print="handlePrint" 
       />
 
-      <div class="add-card" v-if="filteredRecipes.length === 0" @click="handleNewRecipe">
+      <div class="add-card" v-if="recipes.length === 0" @click="handleNewRecipe">
         <div class="add-icon"> <i class="pi pi-plus" /> </div>
         <p class="add-title">Nova Receita</p>
         <p class="add-subtitle">Comece algo delicioso</p>
@@ -85,21 +85,17 @@ const dialogVisible = ref(false);
 const selectedRecipe = ref(null);
 const dialogMode = ref('edit');
 
+let searchDebounce = null;
 
 watch(search, async () => {
   page.value = 1;
-  await loadRecipes();
+  if (searchDebounce) clearTimeout(searchDebounce);
+
+  searchDebounce = setTimeout(async () => {
+    await loadRecipes();
+  }, 500);
 });
 
-
-const filteredRecipes = computed(() => {
-  if (!search.value) {
-    return recipes.value;
-  }
-  return recipes.value.filter(recipe =>
-    recipe.name.toLowerCase().includes(search.value.toLowerCase())
-  );
-});
 
 const handleNewRecipe = () => {
   dialogVisible.value = true;
@@ -161,7 +157,7 @@ const onPageChange = async (event) => {
 
 const loadRecipes = async () => {
   try {
-    const data = await recipeService.getRecipes(page.value, rowsPerPage.value);
+    const data = await recipeService.getRecipes(page.value, rowsPerPage.value, search.value.trim());
     recipes.value = data.recipes || [];
     totalRecords.value = data.pagination?.total || 0;
   } catch (error) {
