@@ -69,6 +69,8 @@ import { useRouter } from 'vue-router';
 import RecipeDialog from '@/components/RecipeDialog.vue';
 import Paginator from 'primevue/paginator';
 
+import { generatePrintTemplate } from '@/helpers/generatePrintTemplate';
+
 const confirm = useConfirm();
 
 const toast = useToast();
@@ -147,7 +149,13 @@ const handleDelete = (idRecipe) => {
 };
 
 
-const handlePrint = (recipe) => {};
+const handlePrint = (recipe) => {
+  const printWindow = window.open('', '_blank');
+  printWindow.document.write(generatePrintTemplate(recipe));
+  printWindow.document.close();
+  printWindow.focus();
+  printWindow.print();
+};
 
 const onPageChange = async (event) => {
   page.value = event.page + 1;

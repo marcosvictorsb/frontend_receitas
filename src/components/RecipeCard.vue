@@ -39,7 +39,12 @@
 
           </div>
 
-          <Button icon="pi pi-print" severity="secondary" v-tooltip.top="'Imprimir Receita'" />
+          <Button 
+            icon="pi pi-print" 
+            severity="secondary" 
+            v-tooltip.top="'Imprimir Receita'" 
+            @click="$emit('print', recipe, $event)" 
+          />
         </div>
       </template>
     </Card>
