@@ -37,6 +37,7 @@
       v-model="dialogVisible" 
       :mode="dialogMode"
       :recipe="selectedRecipe"
+      :categories="categories"
       @saved="handleDialogSave"
    />
 
@@ -49,6 +50,7 @@ import Header from '@/components/Header.vue';
 import RecipeFilters from '@/components/RecipeFilters.vue';
 import RecipeCard from '../components/RecipeCard.vue';
 import recipeService from '@/services/recipe.service'
+import categoryService from '@/services/category.service'
 
 import { useToast } from 'primevue/usetoast';
 import { useConfirm } from 'primevue/useconfirm';
@@ -59,10 +61,12 @@ const confirm = useConfirm();
 const toast = useToast();
 const search = ref('');
 const recipes = ref([]);
+const categories = ref([]);
 
 const dialogVisible = ref(false);
 const selectedRecipe = ref(null);
 const dialogMode = ref('edit');
+
 
 
 const filteredRecipes = computed(() => {
@@ -138,8 +142,19 @@ const loadRecipes = async () => {
   }
 };
 
+const loadCategories = async () => {
+  try {
+    const data = await categoryService.getCategories();
+    categories.value = data.categories || [];
+    console.log('Categorias carregadas:', categories.value);
+  } catch (error) {
+    categories.value = [];
+  }
+};
+
 const handleDialogSave = async () => {
   await loadRecipes();
+
   toast.add({ 
     severity: 'success', 
     summary: 'Receita Salva', 
@@ -149,7 +164,7 @@ const handleDialogSave = async () => {
 };
 
 const init = async () => {
-  await loadRecipes();
+  await Promise.all([loadRecipes(), loadCategories()]);
 }
 
 init();

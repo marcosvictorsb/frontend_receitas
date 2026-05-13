@@ -58,11 +58,13 @@
           </div>
 
           <FloatLabel class="field">
-            <label for="form.name_category">Categoria</label>
+            <label for="form.id_category">Categoria</label>
 
             <Select
-              v-model="form.name_category"
-              :options="categorias"
+              v-model="form.id_category"
+              :options="props.categories"
+              optionLabel="name"
+              optionValue="id"
               placeholder="Selecione a categoria"
               fluid
             />
@@ -175,6 +177,7 @@ const {
 
 const visible = ref(false)
 const titleDialog = ref('Nova Receita')
+const selectedCategory = ref(null)
 
 
 const props = defineProps({
@@ -189,6 +192,10 @@ const props = defineProps({
   recipe: {
     type: Object,
     default: null
+  },
+  categories: {
+    type: Array,
+    default: () => []
   }
 })
 
@@ -231,14 +238,14 @@ const fillFormFromRecipe = () => {
     form.name = props.recipe.name
     form.preparation_time_minutes = props.recipe.preparation_time_minutes
     form.servings = props.recipe.servings
-    form.name_category = props.recipe.name_category
+    form.id_category = props.recipe.id_category
     form.ingredients = [...props.recipe.ingredients]
     form.preparation_method = [...props.recipe.preparation_method]
   } else {
     form.name = ''
     form.preparation_time_minutes = null
     form.servings = null
-    form.name_category = ''
+    form.id_category = null
     form.ingredients = ['']
     form.preparation_method = ['']
   }
@@ -248,9 +255,9 @@ const resetForm = () => {
   form.name = ''
   form.preparation_time_minutes = 0
   form.servings = 0
-  form.name_category = ''
   form.ingredients = ['']
   form.preparation_method = ['']
+  form.id_category = null
 }
 
 const sanitizeList = (list: string[]) => {
@@ -263,7 +270,7 @@ const salvar = async () => {
     name: form.name,
     preparation_time_minutes: Number(form.preparation_time_minutes),
     servings: Number(form.servings),
-    id_category: 1,
+    id_category: Number(form.id_category),
     ingredients: sanitizeList(form.ingredients),
     preparation_method: sanitizeList(form.preparation_method)
   }
