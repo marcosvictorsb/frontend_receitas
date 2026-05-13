@@ -163,6 +163,7 @@
 import { ref, watch } from 'vue'
 import { Dialog, InputText, InputNumber, Select, Textarea, Button, FloatLabel, Divider } from 'primevue'
 import { useRecipeForm } from '../composables/useRecipeForm'
+import recipeService from '@/services/recipe.service'
 
 const {
   form,
@@ -193,11 +194,7 @@ const props = defineProps({
   }
 })
 
-function salvar() {
-  console.log(form)
-}
-
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue', 'saved'])
 
 
 watch(
@@ -212,23 +209,19 @@ watch(visible, (value) => {
   emit('update:modelValue', value)
 })
 
-watch(
-  () => props.mode,
-  (mode) => {
-    if(mode === 'edit') {
-      titleDialog.value = 'Editar Receita'
-    } else {
-      titleDialog.value = 'Nova Receita'
-    }
-  },
-  { immediate: true }
-)
+
 
 watch(
   () => props.recipe,
   () => {
     if(props.mode === 'edit' && props.recipe) {
+      titleDialog.value = 'Editar Receita'
       fillFormFromRecipe()
+    }
+
+    if(props.mode === 'create') {
+      titleDialog.value = 'Nova Receita'
+      resetForm()
     }
   },
   { immediate: true }
@@ -244,13 +237,46 @@ const fillFormFromRecipe = () => {
     form.ingredients = [...props.recipe.ingredients]
     form.preparation_method = [...props.recipe.preparation_method]
   } else {
-    form.name = null
+    form.name = ''
     form.preparation_time_minutes = null
     form.servings = null
-    form.name_category = null
+    form.name_category = ''
     form.ingredients = ['']
     form.preparation_method = ['']
   }
+}
+
+const resetForm = () => {
+  form.name = ''
+  form.preparation_time_minutes = 0
+  form.servings = 0
+  form.name_category = ''
+  form.ingredients = ['']
+  form.preparation_method = ['']
+}
+
+const sanitizeList = (list: string[]) => {
+  const clean = list.map(i => String(i).trim()).filter(Boolean)
+  return clean.length ? clean : ['']
+}
+
+const salvar = async () => {
+  const payload = {
+    name: form.name,
+    preparation_time_minutes: Number(form.preparation_time_minutes),
+    servings: Number(form.servings),
+    id_category: 1,
+    ingredients: sanitizeList(form.ingredients),
+    preparation_method: sanitizeList(form.preparation_method)
+  }
+
+  if(props.mode === 'create') {
+    await recipeService.createRecipe(payload)
+    emit('saved', payload)
+  }
+
+  
+  visible.value = false
 }
 
 </script>

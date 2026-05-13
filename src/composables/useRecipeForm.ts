@@ -2,10 +2,10 @@ import { reactive } from 'vue'
 
 export function useRecipeForm() {
   const form = reactive({
-    name_category: null,
-    name: null,
-    preparation_time_minutes: null,
-    servings: null,
+    name_category: '',
+    name: '',
+    preparation_time_minutes: null as number | null,
+    servings: null as number | null,
     preparation_method: [''],
     ingredients: [''],
   })

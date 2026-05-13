@@ -37,6 +37,7 @@
       v-model="dialogVisible" 
       :mode="dialogMode"
       :recipe="selectedRecipe"
+      @saved="handleDialogSave"
    />
 
   </div>
@@ -74,7 +75,12 @@ const filteredRecipes = computed(() => {
 });
 
 
-const handleNewRecipe = () => {};
+const handleNewRecipe = () => {
+  dialogVisible.value = true;
+  dialogMode.value = 'create';
+  selectedRecipe.value = null;
+};
+
 const handleLogout = () => {};
 
 const handleEdit = (recipe) => {
@@ -130,6 +136,16 @@ const loadRecipes = async () => {
       });
     } 
   }
+};
+
+const handleDialogSave = async () => {
+  await loadRecipes();
+  toast.add({ 
+    severity: 'success', 
+    summary: 'Receita Salva', 
+    detail: 'A receita foi salva com sucesso.',
+    life: 3000 
+  });
 };
 
 const init = async () => {

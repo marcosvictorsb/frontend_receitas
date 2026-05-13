@@ -9,6 +9,18 @@ class RecipeService {
   async deleteRecipe(id: number) {
     await apiV1.delete(`/recipes/${id}`);
   }
+
+  async createRecipe(payload: {
+    name: string;
+    preparation_time_minutes: number;
+    servings: number;
+    preparation_method: string[];
+    ingredients: string[];
+    id_category: number;
+  }) {
+    const response = await apiV1.post('/recipes', payload);
+    return response.data;
+  }
 }
 
 export default new RecipeService();
