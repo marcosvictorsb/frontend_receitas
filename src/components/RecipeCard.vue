@@ -4,7 +4,7 @@
 
       <template #header>
         <div class="card-image-wrap">
-          <img :src="recipe.image" :alt="recipe.title" class="card-image"/>
+          <img src="/recipe_default.avif" alt="imagem padrão" class="card-image"/>
           <Tag :value="recipe.preparation_time_minutes + ' min'" icon="pi pi-clock" class="time-tag"  />
         </div>
       </template>

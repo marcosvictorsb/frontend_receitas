@@ -32,4 +32,14 @@ apiV1.interceptors.response.use(
   }
 )
 
+apiV1.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token');
+
+  if (token) {
+    config.headers['Authorization'] = `Bearer ${token}`;
+  }
+
+  return config;
+})
+
 export default apiV1;

@@ -29,8 +29,11 @@ app.use(PrimeVue, {
 });
 
 import ToastService from 'primevue/toastservice';
+import Tooltip from 'primevue/tooltip';
 import Toast from 'primevue/toast'
+
 app.use(ToastService);
+app.directive('tooltip', Tooltip);
 
 app.component('Toast', Toast)
 

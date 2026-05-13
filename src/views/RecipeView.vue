@@ -41,57 +41,11 @@ import Header from '@/components/Header.vue';
 import RecipeFilters from '@/components/RecipeFilters.vue';
 import { ref, computed } from 'vue';
 import RecipeCard from '../components/RecipeCard.vue';
+import recipeService from '@/services/recipe.service'
 
 
 const search = ref('');
-
-const recipes = ref([
-  {
-    id: 1,
-    category: 'Doce',
-    name: 'Bolo de Chocolate',
-    image: 'https://images.unsplash.com/photo-1600891964599-f61ba',
-    preparation_time_minutes: 60,
-    ingredients: [
-      { name: 'Farinha de trigo', quantity: '2 xícaras' },
-      { name: 'Açúcar', quantity: '1 xícara' },
-      { name: 'Cacau em pó', quantity: '1/2 xícara' },
-      { name: 'Ovos', quantity: '3 unidades' },
-      { name: 'Leite', quantity: '1 xícara' },
-    ],
-    servings: 8,    
-  },
-  {
-    id: 2,
-    category: 'Salgada',
-    name: 'Lasagna',
-    image: 'https://images.unsplash.com/photo-1600891964599-f61ba',
-    preparation_time_minutes: 90,
-    ingredients: [
-      { name: 'Massa para lasanha', quantity: '500g' },
-      { name: 'Molho de tomate', quantity: '2 xícaras' },
-      { name: 'Queijo mussarela', quantity: '300g' },
-      { name: 'Carne moída', quantity: '400g' },
-      { name: 'Cebola', quantity: '1 unidade' },
-    ],
-    servings: 6,
-  },{
-    id: 3,
-    category: 'Doce',
-    name: 'Pudim de Leite',
-    image: 'https://images.unsplash.com/photo-1600891964599-f61ba',
-    preparation_time_minutes: 120,
-    ingredients: [
-      { name: 'Leite condensado', quantity: '1 lata' },
-      { name: 'Leite', quantity: '2 latas' },
-      { name: 'Ovos', quantity: '3 unidades' },
-      { name: 'Açúcar', quantity: '1 xícara' },
-    ],
-    servings: 8,
-  }
-
-]
-);
+const recipes = ref([]);
 
 
 const filteredRecipes = computed(() => {
@@ -109,6 +63,17 @@ const handleLogout = () => {};
 const handleEdit = (recipe) => {};
 const handleDelete = (recipe) => {};
 const handlePrint = (recipe) => {};
+
+
+const init = async () => {
+  recipes.value = await recipeService.getRecipes()
+  console.log(typeof recipes.value);
+}
+
+init();
+
+
+
 </script>
 
 <style scoped>
