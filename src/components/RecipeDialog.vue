@@ -177,7 +177,6 @@ const {
 
 const visible = ref(false)
 const titleDialog = ref('Nova Receita')
-const selectedCategory = ref(null)
 
 
 const props = defineProps({
@@ -277,6 +276,9 @@ const salvar = async () => {
 
   if(props.mode === 'create') {
     await recipeService.createRecipe(payload)
+    emit('saved', payload)
+  }else if(props.mode === 'edit' && props.recipe) {
+    await recipeService.updateRecipe(props.recipe.id, payload)
     emit('saved', payload)
   }
 
