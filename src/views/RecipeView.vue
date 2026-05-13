@@ -30,8 +30,18 @@
         <div class="add-icon"> <i class="pi pi-plus" /> </div>
         <p class="add-title">Nova Receita</p>
         <p class="add-subtitle">Comece algo delicioso</p>
-      </div>
+      </div>      
+
     </div>
+
+    <div class="paginator-container" v-if="totalRecords > rowsPerPage">
+        <Paginator 
+          :first="(page - 1) * rowsPerPage" 
+          :rows="rowsPerPage" 
+          :totalRecords="totalRecords" 
+          @page="onPageChange" 
+        />
+      </div>
    </main>
 
    <RecipeDialog 
@@ -46,7 +56,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, watch } from 'vue';
 import Header from '@/components/Header.vue';
 import RecipeFilters from '@/components/RecipeFilters.vue';
 import RecipeCard from '../components/RecipeCard.vue';
@@ -57,6 +67,7 @@ import { useToast } from 'primevue/usetoast';
 import { useConfirm } from 'primevue/useconfirm';
 import { useRouter } from 'vue-router';
 import RecipeDialog from '@/components/RecipeDialog.vue';
+import Paginator from 'primevue/paginator';
 
 const confirm = useConfirm();
 
@@ -66,10 +77,19 @@ const search = ref('');
 const recipes = ref([]);
 const categories = ref([]);
 
+const page = ref(1);
+const rowsPerPage = ref(9);
+const totalRecords = ref(0);
+
 const dialogVisible = ref(false);
 const selectedRecipe = ref(null);
 const dialogMode = ref('edit');
 
+
+watch(search, async () => {
+  page.value = 1;
+  await loadRecipes();
+});
 
 
 const filteredRecipes = computed(() => {
@@ -80,7 +100,6 @@ const filteredRecipes = computed(() => {
     recipe.name.toLowerCase().includes(search.value.toLowerCase())
   );
 });
-
 
 const handleNewRecipe = () => {
   dialogVisible.value = true;
@@ -131,15 +150,23 @@ const handleDelete = (idRecipe) => {
   });
 };
 
+
 const handlePrint = (recipe) => {};
 
+const onPageChange = async (event) => {
+  page.value = event.page + 1;
+  rowsPerPage.value = event.rows;
+  await loadRecipes();
+};
 
 const loadRecipes = async () => {
   try {
-    const data = await recipeService.getRecipes();
+    const data = await recipeService.getRecipes(page.value, rowsPerPage.value);
     recipes.value = data.recipes || [];
+    totalRecords.value = data.pagination?.total || 0;
   } catch (error) {
     recipes.value = [];
+    totalRecords.value = 0;
     
     if (error.status === 500) {
       toast.add({ 
@@ -298,6 +325,12 @@ init();
   font-size: 16px;
   color: #424754;
   margin: 0;
+}
+
+.paginator-container {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
 }
 
 </style>

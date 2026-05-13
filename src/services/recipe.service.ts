@@ -1,8 +1,12 @@
 import apiV1 from "@/api/v1";
 
 class RecipeService {
-  async getRecipes() {
-    const response = await apiV1.get('/recipes');
+  async getRecipes(page: number = 1, limit: number = 9, search: string = '') {
+    const response = await apiV1.get('/recipes', {
+      params: {
+        page, limit, search
+      }
+    });
     return response.data;
   }
 
