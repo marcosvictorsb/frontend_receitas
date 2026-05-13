@@ -3,28 +3,23 @@
   <div class="topbar-inner">
     <div class="topbar-left">
       <span class="brand-title">Receitas</span>
-      <!-- <nav class="desktop-nav">
-        <a href="#">Home</a>
-        <a href="#">Receitas</a>
-        <a href="#">Sobre</a> 
-      </nav> -->
     </div>
 
-    <!-- <div class="topbar-right">
-      <Button text rounded icon="pi pi-heart" severity="secondary" />
-      <div class="notif-wrap">
-        <Button text rounded icon="pi pi-bell" severity="secondary" />
-        <div class="notif-dot">3</div>
-      </div>
-
-      <Avatar image="https://i.pravatar.cc/150?img=3" shape="circle" size="large" />
-    </div> -->
+    <div class="topbar-right">
+      <Button label="Sair" 
+        icon="pi pi-sign-out" 
+        severity="secondary" 
+        variant="text"
+        size="large" @click="$emit('logout')"
+      />
+    </div>
   </div>
 </header>
 </template>
 <script setup>
-import Button from 'primevue/button'
-import Avatar from 'primevue/avatar'
+import Button from 'primevue/button';
+
+defineEmits(['logout'])
 
 </script>
 <style scoped>

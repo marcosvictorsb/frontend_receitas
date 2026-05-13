@@ -2,15 +2,16 @@
   <div class="recipe-view">
     <Toast />    
     <ConfirmPopup />
-   <Header />
+   <Header 
+    @logout="handleLogout"
+   />
    <main class="main-content">
     <div class="page-header">
       <h1 class="page-title">Minhas Receitas</h1>
 
       <RecipeFilters    
         v-model:search="search" 
-        @new-recipe="handleNewRecipe" 
-        @logout="handleLogout" 
+        @new-recipe="handleNewRecipe"          
       />   
 
     </div>
@@ -54,11 +55,13 @@ import categoryService from '@/services/category.service'
 
 import { useToast } from 'primevue/usetoast';
 import { useConfirm } from 'primevue/useconfirm';
+import { useRouter } from 'vue-router';
 import RecipeDialog from '@/components/RecipeDialog.vue';
 
 const confirm = useConfirm();
 
 const toast = useToast();
+const router = useRouter();
 const search = ref('');
 const recipes = ref([]);
 const categories = ref([]);
@@ -85,7 +88,12 @@ const handleNewRecipe = () => {
   selectedRecipe.value = null;
 };
 
-const handleLogout = () => {};
+const handleLogout = async () => {
+  localStorage.removeItem('token'); 
+
+  router.push({ path: '/', query: { loggedOut: 'true' } });
+
+};
 
 const handleEdit = (recipe) => {
   dialogVisible.value = true;

@@ -12,7 +12,7 @@
 
     <div class="action-buttons">
       <Button label="Nova Receita" icon="pi pi-plus" severity="info" size="large" @click="$emit('new-recipe')"/>
-      <Button label="Sair" icon="pi pi-sign-out" severity="secondary" size="large" @click="$emit('logout')"/>
+      
     </div>
   </div> 
 </template>
@@ -28,7 +28,7 @@ defineProps({
 })
 
 
-defineEmits(['update:search', 'new-recipe', 'logout'])
+defineEmits(['update:search', 'new-recipe'])
 
 </script>
 <style scoped>

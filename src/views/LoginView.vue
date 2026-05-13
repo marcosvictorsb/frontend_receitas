@@ -66,6 +66,13 @@ onMounted(() => {
     toast.add({ severity: 'success', summary: 'Sucesso', detail: 'Registro bem-sucedido! Faça login.', life: 3000 });
     router.replace({ query: null });
   }
+
+  const loggedOut = router.currentRoute.value.query.loggedOut === 'true';
+  if (loggedOut) {
+    toast.add({ severity: 'success', summary: 'Logout', detail: 'Logout realizado! Volte sempre.', life: 3000 });
+    router.replace({ query: null });
+  }
+
 });
 
 const handleLogin = async () => {

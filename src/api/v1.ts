@@ -29,6 +29,19 @@ apiV1.interceptors.response.use(
       });
     }
 
+    if(status === 401) {
+      localStorage.removeItem('token');
+
+      if(window.location.pathname !== '/') {
+        window.location.href = '/';
+      }
+
+      return Promise.reject({
+        status,
+        message: 'Não autorizado. Por favor, faça login para acessar este recurso.',
+      });
+    }
+
     if(status === 404){
       return Promise.reject({
         status,
