@@ -22,7 +22,7 @@
           <div class="overlay"></div>
 
           <div class="hero-content">
-            <h1>Nova Receita</h1>
+            <h1>{{ titleDialog }}</h1>
             <p>
               Compartilhe seu segredo culinário com o mundo
             </p>
@@ -142,6 +142,7 @@
               label="Cancelar"
               severity="secondary"
               outlined
+              @click="visible = false"
             />
 
             <Button
@@ -174,6 +175,7 @@ const {
 
 
 const visible = ref(false)
+const titleDialog = ref('Nova Receita')
 
 
 const props = defineProps({
@@ -209,6 +211,47 @@ watch(
 watch(visible, (value) => {
   emit('update:modelValue', value)
 })
+
+watch(
+  () => props.mode,
+  (mode) => {
+    if(mode === 'edit') {
+      titleDialog.value = 'Editar Receita'
+    } else {
+      titleDialog.value = 'Nova Receita'
+    }
+  },
+  { immediate: true }
+)
+
+watch(
+  () => props.recipe,
+  () => {
+    if(props.mode === 'edit' && props.recipe) {
+      fillFormFromRecipe()
+    }
+  },
+  { immediate: true }
+)
+
+
+const fillFormFromRecipe = () => {
+  if (props.recipe) {
+    form.name = props.recipe.name
+    form.preparation_time_minutes = props.recipe.preparation_time_minutes
+    form.servings = props.recipe.servings
+    form.name_category = props.recipe.name_category
+    form.ingredients = [...props.recipe.ingredients]
+    form.preparation_method = [...props.recipe.preparation_method]
+  } else {
+    form.name = null
+    form.preparation_time_minutes = null
+    form.servings = null
+    form.name_category = null
+    form.ingredients = ['']
+    form.preparation_method = ['']
+  }
+}
 
 </script>
 
