@@ -1,0 +1,10 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: frontend-receitas:latest
+    container_name: frontend-receitas
+    ports:
+      - "8080:80"
+    restart: unless-stopped
