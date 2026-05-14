@@ -78,7 +78,7 @@
                 label="Adicionar"
                 icon="pi pi-plus"
                 text
-                @click="addIngrediente"
+                @click="addIngredients"
               />
             </div>
 
@@ -96,7 +96,7 @@
                 icon="pi pi-trash"
                 severity="danger"
                 text
-                @click="removeIngrediente(index)"
+                @click="removeIngredients(index)"
               />
             </div>
           </section>
@@ -109,12 +109,12 @@
                 label="Adicionar"
                 icon="pi pi-plus"
                 text
-                @click="addEtapa"
+                @click="addStep"
               />
             </div>
 
             <div
-              v-for="(etapa, index) in form.preparation_method"
+              v-for="(step, index) in form.preparation_method"
               :key="index"
               class="step-row"
             >
@@ -132,7 +132,7 @@
                 icon="pi pi-trash"
                 severity="danger"
                 text
-                @click="removeEtapa(index)"
+                @click="removeStep(index)"
               />
             </div>
           </section>
@@ -167,11 +167,10 @@ import recipeService from '@/services/recipe.service'
 
 const {
   form,
-  categorias,
-  addIngrediente,
-  removeIngrediente,
-  addEtapa,
-  removeEtapa,
+  addIngredients,
+  removeIngredients,
+  addStep,
+  removeStep
 } = useRecipeForm()
 
 

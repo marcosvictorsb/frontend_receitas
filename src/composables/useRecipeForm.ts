@@ -10,36 +10,27 @@ export function useRecipeForm() {
     ingredients: [''],
   })
 
-  const categorias = [
-    'Alimentação Saudável',
-    'Aves',
-    'Bebidas',
-    'Massas',
-    'Sobremesas',
-  ]
-
-  function addIngrediente() {
+  function addIngredients() {
     form.ingredients.push('')
   }
 
-  function removeIngrediente(index: number) {
+  function removeIngredients(index: number) {
     form.ingredients.splice(index, 1)
   }
 
-  function addEtapa() {
+  function addStep() {
     form.preparation_method.push('')
   }
 
-  function removeEtapa(index: number) {
+  function removeStep(index: number) {
     form.preparation_method.splice(index, 1)
   }
 
   return {
     form,
-    categorias,
-    addIngrediente,
-    removeIngrediente,
-    addEtapa,
-    removeEtapa,
+    addIngredients,
+    removeIngredients,
+    addStep,
+    removeStep,
   }
 }
