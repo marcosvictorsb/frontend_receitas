@@ -21,9 +21,14 @@
           </FloatLabel>
 
           <FloatLabel>
-            <InputText id="email" v-model="email" fluid />
+            <InputText type="email" id="email" v-model="email" fluid />
             <label for="email">Email</label>
+            <Message v-if="invalidEmail" 
+            severity="error" 
+            size="small" 
+            variant="simple">Email inválido</Message>
           </FloatLabel>
+          
 
           <FloatLabel>
             <Password id="password" type="password" v-model="password" fluid >
@@ -116,6 +121,7 @@ import { useRouter } from 'vue-router'
 import { useToast } from 'primevue/usetoast'
 
 import Card from 'primevue/card'
+import Message from 'primevue/message'
 import InputText from 'primevue/inputtext'
 import Password from 'primevue/password'
 import Button from 'primevue/button'
@@ -131,6 +137,10 @@ const name = ref('')
 const email = ref('')
 const password = ref('')
 const confirmPassword = ref('')
+const invalidEmail = computed(() => {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  return email.value && !emailRegex.test(email.value)
+})
 
 
 const hasMinLength = computed(() => password.value.length >= 8)
