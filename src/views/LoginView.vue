@@ -13,7 +13,10 @@
         
         <div class="form-area">
           <FloatLabel>
-            <InputText id="email" v-model="email" fluid />
+            <InputText type="email" id="email" v-model="email" fluid 
+              :class="{ 'p-invalid': emailTouched && !isValidEmail(email) }"
+              @blur="emailTouched = true"
+            />
             <label for="email">Email</label>
           </FloatLabel>
 
@@ -60,6 +63,13 @@ const goToRegister = () => {
   router.push('/cadastro');
 }
 
+const normalizeEmail = (value) => value.trim().toLowerCase();
+
+const isValidEmail = (email) => {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+
 onMounted(() => {
   const registered = router.currentRoute.value.query.registered === 'true';
   if (registered) {
@@ -77,8 +87,19 @@ onMounted(() => {
 
 const handleLogin = async () => {
   try {
+
+    if (!email.value || !password.value) {
+      toast.add({ severity: 'warn', summary: 'Aviso', detail: 'Por favor, preencha todos os campos.', life: 3000 });
+      return;
+    }
+
+    if (!isValidEmail(email.value)) {
+      toast.add({ severity: 'warn', summary: 'Aviso', detail: 'Por favor, insira um email válido.', life: 3000 });
+      return;
+    }
+
     const response = await AuthService.signIn({
-      login: email.value,
+      login: normalizeEmail(email.value),
       password: password.value,
     })
 
