@@ -18,7 +18,7 @@
           </FloatLabel>
 
           <FloatLabel>
-            <Password id="password" type="password" v-model="password" fluid />
+            <Password id="password" v-model="password" fluid :feedback="false" />
             <label for="password">Senha</label>
           </FloatLabel>
 

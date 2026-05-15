@@ -1,7 +1,9 @@
 import axios from 'axios';
 
+const backendUrl = import.meta.env.PROD ? 'https://receita.gunno.io/v1' : 'http://localhost:3000/v1';
+
 const apiV1 = axios.create({
-  baseURL: 'http://localhost:3000/v1',
+  baseURL: backendUrl,
   headers: {
       'Content-Type': 'application/json',
   },
